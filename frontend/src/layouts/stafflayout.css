@@ -1,0 +1,40 @@
+/* ======================================
+   STAFF WORKSPACE - WHITE BACKGROUND
+====================================== */
+
+.staff-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: #ffffff !important;
+}
+
+.staff-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff !important;
+}
+
+.staff-content {
+  flex: 1;
+  min-width: 0;
+  padding: 28px;
+  overflow-x: hidden;
+  background: #ffffff !important;
+}
+
+/* Order Tracking page */
+.staff-content .ot-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #ffffff !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .staff-content {
+    padding: 16px;
+  }
+}

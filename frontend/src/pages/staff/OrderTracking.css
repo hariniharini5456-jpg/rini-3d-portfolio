@@ -1,0 +1,1630 @@
+/* ======================================
+   ORDER TRACKING - PROCUREFLOW
+====================================== */
+
+.ot-page {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 10px 35px;
+  color: #244a42;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+/* HEADER */
+
+.ot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.ot-eyebrow {
+  color: #079b7c;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1.7px;
+}
+
+.ot-header h1 {
+  margin: 7px 0 5px;
+  color: #183f3a;
+  font-size: 26px;
+  font-weight: 850;
+}
+
+.ot-header p {
+  margin: 0;
+  color: #879991;
+  font-size: 11px;
+}
+
+.ot-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 39px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #16c99d, #078c75);
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 17px rgba(7, 155, 124, 0.2);
+  transition: 0.25s;
+}
+
+.ot-primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 23px rgba(7, 155, 124, 0.3);
+}
+
+/* SUMMARY CARDS */
+
+.ot-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.ot-stat-card {
+  position: relative;
+  min-width: 0;
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px;
+  overflow: hidden;
+  border: 1px solid #e7efeb;
+  border-radius: 13px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 6px 22px rgba(24, 73, 63, 0.045);
+}
+
+.ot-stat-card::after {
+  content: "";
+  position: absolute;
+  top: -34px;
+  right: -30px;
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  background: #edf8f3;
+  opacity: 0.8;
+}
+
+.ot-stat-icon {
+  position: relative;
+  z-index: 1;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+}
+
+.ot-stat-icon.blue {
+  background: #eaf2ff;
+  color: #4c82df;
+}
+
+.ot-stat-icon.purple {
+  background: #f1eaff;
+  color: #9371d1;
+}
+
+.ot-stat-icon.green {
+  background: #e5f7ee;
+  color: #1a9d72;
+}
+
+.ot-stat-icon.orange {
+  background: #fff2e3;
+  color: #d48d37;
+}
+
+.ot-stat-card > div:nth-child(2) {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ot-stat-card strong {
+  color: #21483e;
+  font-size: 23px;
+  font-weight: 850;
+}
+
+.ot-stat-card span {
+  color: #85968e;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.ot-stat-dot {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #15bb93;
+  box-shadow: 0 0 0 4px #e6f7ef;
+}
+
+/* TOOLBAR */
+
+.ot-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 25px;
+  border: 1px solid #e5eeea;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.ot-search {
+  height: 39px;
+  flex: 1;
+  min-width: 160px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 11px;
+  border: 1px solid #dceae4;
+  border-radius: 8px;
+  color: #0b9b7c;
+  transition: 0.2s;
+}
+
+.ot-search:focus-within {
+  border-color: #13b994;
+  box-shadow: 0 0 0 3px #13b99417;
+}
+
+.ot-search input {
+  width: 100%;
+  min-width: 0;
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  color: #244a42 !important;
+  -webkit-text-fill-color: #244a42 !important;
+  font-size: 10px;
+  box-shadow: none !important;
+}
+
+.ot-search input::placeholder {
+  color: #a0ada7 !important;
+  -webkit-text-fill-color: #a0ada7 !important;
+  opacity: 1 !important;
+}
+
+.ot-search button {
+  border: none;
+  background: transparent;
+  color: #82958c;
+  cursor: pointer;
+}
+
+.ot-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ot-filter-wrap {
+  position: relative;
+}
+
+.ot-filter-btn,
+.ot-reset-btn {
+  min-height: 37px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  border: 1px solid #dceae4;
+  border-radius: 8px;
+  background: #fff;
+  color: #527067;
+  font-size: 10px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.ot-filter-btn.selected,
+.ot-filter-btn:hover {
+  background: #eaf8f2;
+  color: #078c75;
+  border-color: #a9dfcb;
+}
+
+.ot-status-select {
+  min-height: 37px;
+  max-width: 145px;
+  padding: 0 10px;
+  border: 1px solid #dceae4;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #527067;
+  font-size: 10px;
+}
+
+.ot-reset-btn {
+  border: none;
+  background: #edf5f1;
+}
+
+.ot-filter-dropdown {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  z-index: 50;
+  width: 205px;
+  padding: 14px;
+  border: 1px solid #e5eeea;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 12px 30px #163b3020;
+}
+
+.ot-filter-dropdown strong {
+  display: block;
+  margin-bottom: 10px;
+  color: #244a42;
+  font-size: 11px;
+}
+
+.ot-filter-dropdown select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #dceae4;
+  border-radius: 7px;
+  outline: none;
+  background: #fff;
+  color: #244a42;
+  font-size: 10px;
+}
+
+.ot-filter-dropdown button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 9px;
+  border: none;
+  border-radius: 7px;
+  background: #eaf8f2;
+  color: #078c75;
+  font-size: 10px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+/* SECTION HEADER */
+
+.ot-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.ot-section-heading h2 {
+  margin: 0 0 5px;
+  color: #1c453d;
+  font-size: 17px;
+  font-weight: 850;
+}
+
+.ot-section-heading p {
+  margin: 0;
+  color: #8a9b94;
+  font-size: 10px;
+}
+
+.ot-section-heading > span {
+  padding: 8px 12px;
+  border: 1px solid #d8eee4;
+  border-radius: 20px;
+  background: #eff9f4;
+  color: #078c75;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* SHIPMENT GRID */
+
+.ot-shipment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.ot-shipment-card {
+  position: relative;
+  min-width: 0;
+  padding: 19px;
+  overflow: hidden;
+  border: 1px solid #e4ede8;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 7px 24px rgba(24, 73, 63, 0.045);
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+
+.ot-shipment-card::before {
+  content: "";
+  position: absolute;
+  top: -58px;
+  right: -45px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: #f0f9f5;
+  pointer-events: none;
+}
+
+.ot-shipment-card:hover {
+  border-color: #a8ddc9;
+  box-shadow: 0 13px 30px rgba(24, 73, 63, 0.09);
+}
+
+.ot-card-top,
+.ot-order-info,
+.ot-item-box,
+.ot-progress-area,
+.ot-shipment-meta,
+.ot-tracking-id,
+.ot-card-actions {
+  position: relative;
+  z-index: 1;
+}
+
+.ot-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ot-order-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #dcefe6;
+  border-radius: 12px;
+  background: #edf8f2;
+  color: #0c9a7c;
+}
+
+.ot-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.ot-status > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.ot-placed {
+  background: #f0f1f4;
+  color: #697b83;
+}
+
+.ot-confirmed {
+  background: #e9f0ff;
+  color: #4c7cc5;
+}
+
+.ot-shipped,
+.ot-transit {
+  background: #f0eaff;
+  color: #8a65c4;
+}
+
+.ot-delivered {
+  background: #e3f7eb;
+  color: #168b59;
+}
+
+.ot-delayed {
+  background: #fff0e2;
+  color: #c47e2e;
+}
+
+.ot-order-info {
+  margin-top: 17px;
+}
+
+.ot-order-info h3 {
+  margin: 0 0 5px;
+  color: #21473e;
+  font-size: 15px;
+  font-weight: 850;
+}
+
+.ot-order-info p {
+  margin: 0;
+  color: #81958b;
+  font-size: 10px;
+}
+
+.ot-item-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 17px;
+  padding: 12px;
+  border: 1px solid #eaf0ed;
+  border-radius: 9px;
+  background: #f9fcfa;
+}
+
+.ot-item-box div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ot-item-box span,
+.ot-tracking-id span {
+  color: #99a9a1;
+  font-size: 8px;
+  font-weight: 850;
+  letter-spacing: 0.7px;
+}
+
+.ot-item-box strong {
+  overflow-wrap: anywhere;
+  color: #34574c;
+  font-size: 10px;
+}
+
+/* PROGRESS */
+
+.ot-progress-area {
+  margin-top: 18px;
+}
+
+.ot-progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+
+.ot-progress-heading strong {
+  color: #48665c;
+  font-size: 10px;
+}
+
+.ot-progress-heading span {
+  color: #0c9a7c;
+  font-size: 10px;
+  font-weight: 850;
+}
+
+.ot-progress-track {
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #edf2ef;
+}
+
+.ot-progress-fill {
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #20c89b, #078c75);
+}
+
+.ot-progress-fill.delayed {
+  background: linear-gradient(90deg, #f2b85b, #d88c31);
+}
+
+.ot-progress-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 7px;
+}
+
+.ot-progress-labels span {
+  color: #a1afa8;
+  font-size: 8px;
+}
+
+/* META */
+
+.ot-shipment-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 17px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #edf1ef;
+}
+
+.ot-shipment-meta div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #81978d;
+  font-size: 9px;
+}
+
+.ot-shipment-meta strong {
+  color: #34574c;
+  font-size: 10px;
+}
+
+.ot-tracking-id {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+}
+
+.ot-tracking-id strong {
+  color: #168e75;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* CARD ACTIONS */
+
+.ot-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-top: 11px;
+  border-top: 1px solid #edf1ef;
+}
+
+.ot-card-actions button {
+  width: 35px;
+  height: 33px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e6eeea;
+  border-radius: 8px;
+  background: #fff;
+  color: #71877d;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.ot-card-actions button:hover {
+  transform: translateY(-2px);
+  border-color: #9ddac4;
+  background: #eaf8f2;
+  color: #078c75;
+}
+
+.ot-card-actions .ot-details-btn {
+  width: auto;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  background: #edf8f2;
+  border-color: #dcefe5;
+  color: #078c75;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.ot-card-actions .ot-delete-action:hover {
+  border-color: #f0c5c5;
+  background: #fff0ef;
+  color: #d45b5b;
+}
+
+/* EMPTY */
+
+.ot-empty {
+  padding: 55px 15px;
+  border: 1px dashed #d5e5dc;
+  border-radius: 13px;
+  background: #fff;
+  text-align: center;
+  color: #8ba097;
+}
+
+.ot-empty svg {
+  color: #0b9a7b;
+}
+
+.ot-empty h3 {
+  margin: 12px 0 5px;
+  color: #31584c;
+  font-size: 16px;
+}
+
+.ot-empty p {
+  margin-bottom: 15px;
+  font-size: 11px;
+}
+
+/* TOAST */
+
+.ot-toast {
+  position: fixed;
+  right: 23px;
+  bottom: 23px;
+  z-index: 1300;
+  max-width: calc(100vw - 30px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 17px;
+  border: 1px solid #286a59;
+  border-radius: 11px;
+  background: #123e36;
+  color: #fff;
+  font-size: 11px;
+  box-shadow: 0 12px 30px #102e2a35;
+}
+
+.ot-toast > svg {
+  color: #4cddb0;
+}
+
+.ot-toast button {
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+/* MODAL */
+
+.ot-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(13, 39, 34, 0.6);
+  backdrop-filter: blur(5px);
+}
+
+.ot-modal {
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 23px;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 25px 70px #092c2638;
+}
+
+.ot-modal-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 21px;
+}
+
+.ot-modal-heading span {
+  color: #079b7c;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1.4px;
+}
+
+.ot-modal-heading h2 {
+  margin: 7px 0 0;
+  color: #19433d;
+  font-size: 21px;
+}
+
+.ot-modal-heading > button {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 9px;
+  background: #edf5f2;
+  color: #648079;
+  cursor: pointer;
+}
+
+/* FORM */
+
+.ot-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.ot-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #45635c;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.ot-form-grid input,
+.ot-form-grid select,
+.ot-form-grid textarea,
+.ot-update-status select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #dce9e5;
+  border-radius: 8px;
+  outline: none;
+  background: #fff !important;
+  color: #244a42 !important;
+  -webkit-text-fill-color: #244a42 !important;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.ot-form-grid input::placeholder,
+.ot-form-grid textarea::placeholder {
+  color: #9aa9a3 !important;
+  -webkit-text-fill-color: #9aa9a3 !important;
+  opacity: 1 !important;
+}
+
+.ot-form-grid input:focus,
+.ot-form-grid select:focus,
+.ot-form-grid textarea:focus,
+.ot-update-status select:focus {
+  border-color: #10b994;
+  box-shadow: 0 0 0 3px #10b99418;
+}
+
+.ot-form-grid input[type="date"] {
+  color-scheme: light;
+}
+
+.ot-form-grid input:disabled {
+  background: #f2f6f3 !important;
+  color: #84958d !important;
+  -webkit-text-fill-color: #84958d !important;
+}
+
+.ot-full {
+  grid-column: 1 / -1;
+}
+
+.ot-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 13px;
+  padding: 11px;
+  border-radius: 8px;
+  background: #fff0ef;
+  color: #c84e4e;
+  font-size: 11px;
+}
+
+.ot-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e9f0ed;
+}
+
+.ot-modal-actions button:not(.ot-primary-btn):not(.ot-danger-btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  background: #edf4f1;
+  color: #58736c;
+  font-size: 10px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+/* DETAILS */
+
+.ot-details-banner {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px;
+  border: 1px solid #e0f0e7;
+  border-radius: 11px;
+  background: #f0f9f4;
+}
+
+.ot-details-banner h3 {
+  margin: 0 0 4px;
+  color: #19443e;
+  font-size: 15px;
+}
+
+.ot-details-banner p {
+  margin: 0 0 8px;
+  color: #879991;
+  font-size: 10px;
+}
+
+.ot-timeline {
+  margin: 20px 0;
+  padding: 15px;
+  border: 1px solid #e8f0ec;
+  border-radius: 10px;
+  background: #fbfdfc;
+}
+
+.ot-timeline h3 {
+  margin: 0 0 16px;
+  color: #244a42;
+  font-size: 13px;
+}
+
+.ot-timeline-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+}
+
+.ot-timeline-row:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 33px;
+  left: 13px;
+  width: 2px;
+  height: 25px;
+  background: #dfeae4;
+}
+
+.ot-timeline-marker {
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #dce8e1;
+  border-radius: 50%;
+  background: #fff;
+  color: #91a49b;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.ot-timeline-marker.complete {
+  border-color: #b4e5ce;
+  background: #e5f7ec;
+  color: #168b59;
+}
+
+.ot-timeline-row > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ot-timeline-row strong {
+  color: #36594e;
+  font-size: 10px;
+}
+
+.ot-timeline-row small {
+  color: #96a59e;
+  font-size: 9px;
+}
+
+.ot-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ot-details-grid > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 11px;
+  border: 1px solid #e8f0ec;
+  border-radius: 8px;
+  background: #fbfdfc;
+}
+
+.ot-details-grid small {
+  color: #91a19b;
+  font-size: 9px;
+}
+
+.ot-details-grid strong {
+  overflow-wrap: anywhere;
+  color: #365b52;
+  font-size: 10px;
+}
+
+.ot-update-status {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 17px;
+}
+
+.ot-update-status label {
+  color: #45635c;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.ot-update-status select {
+  max-width: 220px;
+}
+
+/* DELETE */
+
+.ot-delete-content {
+  padding: 15px 5px 5px;
+  text-align: center;
+}
+
+.ot-delete-icon {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: #fff0ef;
+  color: #dc6262;
+}
+
+.ot-delete-content h3 {
+  margin: 0 0 9px;
+  color: #19443e;
+  font-size: 20px;
+}
+
+.ot-delete-content p {
+  max-width: 400px;
+  margin: auto;
+  color: #81938e;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.ot-delete-content p strong {
+  color: #35584f;
+}
+
+.ot-modal-actions.center {
+  justify-content: center;
+}
+
+.ot-modal-actions .ot-danger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  background: #df5656;
+  color: white;
+  font-size: 10px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+  .ot-shipment-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+  .ot-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ot-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ot-toolbar-actions {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 560px) {
+  .ot-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ot-header h1 {
+    font-size: 22px;
+  }
+
+  .ot-stats {
+    gap: 9px;
+  }
+
+  .ot-stat-card {
+    min-height: 85px;
+    padding: 11px;
+    gap: 8px;
+  }
+
+  .ot-stat-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .ot-stat-card strong {
+    font-size: 19px;
+  }
+
+  .ot-stat-card span {
+    font-size: 9px;
+  }
+
+  .ot-form-grid,
+  .ot-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ot-full {
+    grid-column: auto;
+  }
+
+  .ot-modal {
+    padding: 16px;
+  }
+
+  .ot-update-status {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ot-update-status select {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ot-stat-card {
+    animation: none !important;
+  }
+}
+
+/* ==========================================
+   STAFF WORKSPACE THEME - FINAL DESIGN
+   ProcureFlow | Teal + Emerald + Aqua
+========================================== */
+
+.ot-page {
+  background: transparent;
+  color: #244a46;
+  padding: 24px 22px 40px;
+}
+
+/* PAGE HEADER */
+
+.ot-header h1 {
+  color: #174b45;
+  font-size: 27px;
+  font-weight: 850;
+  letter-spacing: -0.6px;
+}
+
+.ot-header p {
+  color: #809b95;
+  font-size: 12px;
+}
+
+.ot-eyebrow {
+  color: #0aa989;
+}
+
+/* REFRESH BUTTON */
+
+.ot-primary-btn {
+  background: linear-gradient(135deg, #19cba3, #07977e);
+  border-radius: 10px;
+  box-shadow: 0 7px 18px rgba(9, 166, 133, 0.18);
+}
+
+/* SUMMARY CARDS */
+
+.ot-stat-card {
+  background: #ffffff;
+  border: 1px solid #e4f0ed;
+  border-radius: 16px;
+  box-shadow: 0 9px 28px rgba(24, 73, 63, 0.065);
+}
+
+.ot-stat-card:hover {
+  border-color: #a8e4d2;
+  box-shadow: 0 13px 30px rgba(24, 73, 63, 0.11);
+}
+
+.ot-stat-card strong {
+  color: #194e46;
+}
+
+.ot-stat-card span {
+  color: #849c95;
+}
+
+.ot-stat-icon.blue {
+  background: #e8f2ff;
+  color: #4388e8;
+}
+
+.ot-stat-icon.purple {
+  background: #f0eaff;
+  color: #9670db;
+}
+
+.ot-stat-icon.green {
+  background: #e2f8ee;
+  color: #0baf80;
+}
+
+.ot-stat-icon.orange {
+  background: #fff1e3;
+  color: #e79543;
+}
+
+/* SEARCH AND FILTERS */
+
+.ot-toolbar {
+  background: #ffffff;
+  border: 1px solid #e3efeb;
+  border-radius: 14px;
+  box-shadow: 0 7px 22px rgba(24, 73, 63, 0.04);
+}
+
+.ot-search {
+  background: #fbfefd;
+  border-color: #dcece6;
+  border-radius: 10px;
+}
+
+.ot-search input::placeholder {
+  color: #9aafa8 !important;
+  opacity: 1;
+}
+
+.ot-filter-btn,
+.ot-reset-btn,
+.ot-status-select {
+  border-color: #dcece6;
+  border-radius: 9px;
+}
+
+.ot-filter-btn.selected,
+.ot-filter-btn:hover {
+  background: #e5f8f1;
+  color: #078c75;
+}
+
+/* SECTION HEADING */
+
+.ot-section-heading h2 {
+  color: #194b44;
+  font-size: 18px;
+}
+
+.ot-section-heading p {
+  color: #849d95;
+}
+
+.ot-section-heading > span {
+  background: #e5f8f0;
+  border-color: #cceee0;
+  color: #07977e;
+}
+
+/* SHIPMENT CARDS */
+
+.ot-shipment-card {
+  background: #ffffff;
+  border: 1px solid #e3efea;
+  border-radius: 17px;
+  box-shadow: 0 9px 28px rgba(24, 73, 63, 0.06);
+}
+
+.ot-shipment-card::before {
+  background: #edfaf5;
+  opacity: 0.85;
+}
+
+.ot-shipment-card:hover {
+  border-color: #a6e4cf;
+  box-shadow: 0 15px 34px rgba(24, 73, 63, 0.11);
+}
+
+.ot-order-icon {
+  background: #e5f8f1;
+  border-color: #d2f0e3;
+  color: #0aa989;
+}
+
+.ot-order-info h3 {
+  color: #194d45;
+}
+
+.ot-order-info p {
+  color: #839b94;
+}
+
+/* SHIPMENT INFORMATION */
+
+.ot-item-box {
+  background: #f5fbf8;
+  border-color: #e5f0eb;
+}
+
+.ot-item-box strong {
+  color: #315e52;
+}
+
+/* DELIVERY PROGRESS */
+
+.ot-progress-track {
+  background: #e9f3ee;
+}
+
+.ot-progress-fill {
+  background: linear-gradient(90deg, #20d2a6, #078f78);
+}
+
+.ot-progress-heading span {
+  color: #079c7f;
+}
+
+/* DELIVERY DETAILS */
+
+.ot-shipment-meta {
+  border-color: #e8f1ed;
+}
+
+.ot-shipment-meta strong {
+  color: #315b50;
+}
+
+.ot-tracking-id strong {
+  color: #079b80;
+}
+
+/* VIEW DETAILS BUTTON */
+
+.ot-card-actions .ot-details-btn {
+  background: #e8f9f2;
+  border-color: #d6f0e4;
+  color: #078d76;
+  border-radius: 9px;
+}
+
+.ot-card-actions .ot-details-btn:hover {
+  background: #d9f5e9;
+  border-color: #9bdfc3;
+  color: #08775f;
+}
+
+/* STATUS BADGES */
+
+.ot-confirmed {
+  background: #e8f2ff;
+  color: #4380c9;
+}
+
+.ot-shipped,
+.ot-transit {
+  background: #e9f2ff;
+  color: #4388d8;
+}
+
+.ot-delivered {
+  background: #e2f8ed;
+  color: #11976c;
+}
+
+.ot-delayed {
+  background: #fff1e4;
+  color: #d18a39;
+}
+
+.ot-cancelled {
+  background: #f1f2f4;
+  color: #75818a;
+}
+
+/* DETAILS MODAL */
+
+.ot-modal {
+  border: 1px solid #e1eee8;
+  border-radius: 18px;
+}
+
+.ot-modal-heading h2 {
+  color: #194d45;
+}
+
+.ot-details-banner {
+  background: #effaf5;
+  border-color: #dcefe5;
+}
+
+.ot-timeline {
+  background: #f9fdfb;
+  border-color: #e6f0eb;
+}
+
+.ot-timeline-marker.complete {
+  background: #e1f8ec;
+  color: #079b71;
+  border-color: #b9e9d0;
+}
+
+.ot-details-grid > div {
+  background: #f9fcfa;
+  border-color: #e6f0eb;
+}
+
+/* EMPTY STATE */
+
+.ot-empty {
+  background: #ffffff;
+  border-color: #d4e9df;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(24, 73, 63, 0.04);
+}
+
+.ot-empty svg {
+  color: #0ab18b;
+}
+
+/* ERROR MESSAGE */
+
+.ot-error {
+  background: #fff4f1;
+  border: 1px solid #f5d7ce;
+  color: #bd5948;
+  border-radius: 10px;
+}
+
+/* MOBILE */
+
+@media (max-width: 560px) {
+  .ot-page {
+    padding: 18px 12px 30px;
+  }
+
+  .ot-header h1 {
+    font-size: 23px;
+  }
+
+  .ot-shipment-card {
+    border-radius: 14px;
+  }
+}
+
+/* ==========================================
+   ORDER TRACKING - WHITE & LIGHT GREEN THEME
+========================================== */
+
+/* Main page background */
+.ot-page {
+  background: #f2faf6 !important;
+  color: #244a46 !important;
+  min-height: 100vh;
+  padding: 25px 28px 40px;
+  border-radius: 0;
+}
+
+/* Main heading */
+.ot-page .ot-header h1,
+.ot-page .ot-section-heading h2 {
+  color: #174b42 !important;
+}
+
+.ot-page .ot-header p,
+.ot-page .ot-section-heading p {
+  color: #78958a !important;
+}
+
+/* Statistics cards */
+.ot-page .ot-stat-card {
+  background: #ffffff !important;
+  border: 1px solid #e0eee7 !important;
+  box-shadow: 0 6px 22px rgba(25, 91, 69, 0.06) !important;
+}
+
+.ot-page .ot-stat-card::after {
+  background: #e8f7ef !important;
+}
+
+.ot-page .ot-stat-card strong {
+  color: #174b42 !important;
+}
+
+.ot-page .ot-stat-card span {
+  color: #77958a !important;
+}
+
+/* Search and filter section */
+.ot-page .ot-toolbar {
+  background: #ffffff !important;
+  border: 1px solid #e0eee7 !important;
+  box-shadow: 0 5px 18px rgba(25, 91, 69, 0.04);
+}
+
+.ot-page .ot-search {
+  background: #f7fcf9 !important;
+}
+
+.ot-page .ot-search input {
+  color: #244a46 !important;
+  -webkit-text-fill-color: #244a46 !important;
+}
+
+.ot-page .ot-filter-btn,
+.ot-page .ot-reset-btn,
+.ot-page .ot-status-select {
+  background: #ffffff !important;
+  color: #356b5a !important;
+}
+
+/* Shipment cards */
+.ot-page .ot-shipment-card {
+  background: #ffffff !important;
+  border: 1px solid #dfede5 !important;
+  box-shadow: 0 8px 24px rgba(25, 91, 69, 0.06) !important;
+}
+
+.ot-page .ot-shipment-card::before {
+  background: #eaf8f0 !important;
+}
+
+.ot-page .ot-order-info h3 {
+  color: #174b42 !important;
+}
+
+.ot-page .ot-item-box {
+  background: #f4faf6 !important;
+  border-color: #e4efe8 !important;
+}
+
+/* Delivery progress */
+.ot-page .ot-progress-track {
+  background: #e7f1eb !important;
+}
+
+.ot-page .ot-progress-fill {
+  background: linear-gradient(90deg, #22c99b, #078b70) !important;
+}
+
+/* Shipment information */
+.ot-page .ot-shipment-meta,
+.ot-page .ot-card-actions {
+  border-color: #e7f0ea !important;
+}
+
+/* Empty state */
+.ot-page .ot-empty {
+  background: #ffffff !important;
+  border-color: #d8eae0 !important;
+}
+
+/* Dropdown */
+.ot-page .ot-filter-dropdown {
+  background: #ffffff !important;
+}
+
+/* Details modal */
+.ot-page .ot-modal {
+  background: #ffffff !important;
+}
+
+/* Soft green section badge */
+.ot-page .ot-section-heading > span {
+  background: #e5f7ed !important;
+  color: #078b70 !important;
+  border-color: #d1eddd !important;
+}
+/* Quantity input text visibility */
+.grn-items-table input {
+  color: #ffffff !important;
+  background: #292943 !important;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Placeholder color */
+.grn-items-table input::placeholder {
+  color: #b8bfd3 !important;
+  opacity: 1;
+}
+
+/* Focus effect */
+.grn-items-table input:focus {
+  color: #ffffff !important;
+  border: 1px solid #7568d8 !important;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(117, 104, 216, 0.15);
+}
+/* ORDER TRACKING - PURE WHITE PAGE BACKGROUND */
+.ot-page {
+  background: #ffffff !important;
+  min-height: 100vh;
+  color: #244a46;
+}
+
+/* Keep the page headings clearly visible */
+.ot-page .ot-header h1,
+.ot-page .ot-section-heading h2 {
+  color: #174b42 !important;
+}
+
+.ot-page .ot-header p,
+.ot-page .ot-section-heading p {
+  color: #78958a !important;
+}
+.ot-page {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #244a46 !important;
+  min-height: 100vh;
+}
