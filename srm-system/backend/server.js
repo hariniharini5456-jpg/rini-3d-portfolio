@@ -12,11 +12,14 @@ const app = express();
 
 app.use(
   cors({
-    origin: ["http://127.0.0.1:5176", "http://localhost:5176"],
+    origin: [
+      "http://127.0.0.1:5176",
+      "http://localhost:5176",
+      "https://srmsyste.netlify.app",
+    ],
     credentials: true,
   }),
 );
-
 app.use(express.json());
 app.use((req, res, next) => {
   console.log("INCOMING REQUEST:", req.method, req.url);
