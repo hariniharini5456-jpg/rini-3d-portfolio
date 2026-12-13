@@ -23,7 +23,7 @@ app.use(
       if (
         !origin ||
         allowedOrigins.includes(origin) ||
-        /^https:\/\/srm-system-frontend-[a-z0-9-]+\.vercel\.app$/i.test(origin)
+        /^https:\/\/srm-system-frontend.*\.vercel\.app$/i.test(origin)
       ) {
         callback(null, true);
       } else {
