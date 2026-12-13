@@ -110,7 +110,15 @@ function OrderTracking() {
       setLoading(true);
       setError("");
 
-      const response = await fetch(`${API_URL}/api/order-tracking`);
+const token =
+  sessionStorage.getItem("procureflow_token") ||
+  localStorage.getItem("procureflow_token");
+
+const response = await fetch(`${API_URL}/api/order-tracking`, {
+  headers: {
+    Authorization: `Bearer ${token}`,
+  },
+});
       const data = await response.json();
 
       if (!response.ok || !data.success) {
@@ -179,11 +187,18 @@ function OrderTracking() {
     setHistoryLoading(true);
 
     try {
-      const response = await fetch(
-        `${API_URL}/api/order-tracking/${shipment.trackingRecordId}/history`,
-      );
+      const token =
+  sessionStorage.getItem("procureflow_token") ||
+  localStorage.getItem("procureflow_token");
 
-      const data = await response.json();
+const response = await fetch(
+  `${API_URL}/api/order-tracking/${shipment.trackingRecordId}/history`,
+  {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  },
+);      const data = await response.json();
 
       if (response.ok && data.success) {
         setHistory(data.history || []);
