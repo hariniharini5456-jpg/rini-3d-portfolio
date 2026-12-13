@@ -15,28 +15,30 @@ const allowedOrigins = [
   "http://localhost:5176",
   "https://srmsyste.netlify.app",
   "https://srm-system-frontend.vercel.app",
-"https://srm-system-frontend-bf4yin7fq-hariniharini5456-jpg.vercel.app",
+  "https://srm-system-frontend-bf4yin7fq-hariniharini5456-jpg.vercel.app",
 ];
 
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      if (
-        !origin ||
-        allowedOrigins.includes(origin) ||
-        /^https:\/\/srm-system-frontend.*\.vercel\.app$/i.test(origin)
-      ) {
-        callback(null, true);
-      } else {
-        callback(new Error("Not allowed by CORS"));
-      }
-    },
-    credentials: true,
-  })
-);
-app.use(express.json());
 app.use((req, res, next) => {
-  console.log("INCOMING REQUEST:", req.method, req.url);
+  const origin = req.headers.origin;
+
+  if (
+    origin &&
+    (allowedOrigins.includes(origin) ||
+      /^https:\/\/srm-system-frontend.*\.vercel\.app$/i.test(origin))
+  ) {
+    res.header("Access-Control-Allow-Origin", origin);
+    res.header("Access-Control-Allow-Credentials", "true");
+    res.header(
+      "Access-Control-Allow-Methods",
+      "GET,POST,PUT,PATCH,DELETE,OPTIONS",
+    );
+    res.header("Access-Control-Allow-Headers", "Content-Type,Authorization");
+  }
+
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(204);
+  }
+
   next();
 });
 
