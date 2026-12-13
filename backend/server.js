@@ -15,6 +15,7 @@ const allowedOrigins = [
   "http://localhost:5176",
   "https://srmsyste.netlify.app",
   "https://srm-system-frontend.vercel.app",
+"https://srm-system-frontend-bf4yin7fq-hariniharini5456-jpg.vercel.app",
 ];
 
 app.use(
