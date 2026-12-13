@@ -10,13 +10,29 @@ const app = express();
 // MIDDLEWARE
 // ======================================================
 
+const allowedOrigins = [
+  "http://127.0.0.1:5176",
+  "http://localhost:5176",
+  "https://srmsyste.netlify.app",
+  "https://srm-system-frontend.vercel.app",
+];
+
 app.use(
   cors({
-    origin: ["http://127.0.0.1:5176", "http://localhost:5176"],
+    origin: (origin, callback) => {
+      if (
+        !origin ||
+        allowedOrigins.includes(origin) ||
+        /^https:\/\/srm-system-frontend-[a-z0-9-]+\.vercel\.app$/i.test(origin)
+      ) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
     credentials: true,
-  }),
+  })
 );
-
 app.use(express.json());
 app.use((req, res, next) => {
   console.log("INCOMING REQUEST:", req.method, req.url);
