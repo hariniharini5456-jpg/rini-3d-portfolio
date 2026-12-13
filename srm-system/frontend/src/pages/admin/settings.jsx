@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import "./Settings.css";
 
-const API_URL = "http://127.0.0.1:5000/api/settings";
+const API_URL = "https://srm-system-tldk.onrender.com/api/settings";
 
 const defaultSettings = {
   allow_low_quantity: false,
