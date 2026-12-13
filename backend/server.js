@@ -20,6 +20,7 @@ const allowedOrigins = [
 
 app.use((req, res, next) => {
   const origin = req.headers.origin;
+  console.log("CORS ORIGIN RECEIVED:", origin);
 
   if (
     origin &&
