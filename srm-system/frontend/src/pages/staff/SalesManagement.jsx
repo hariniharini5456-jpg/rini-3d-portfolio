@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import "./SalesManagement.css";
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_BASE_URL = import.meta.env.VITE_API_URL || "https://srm-system-tldk.onrender.com";
 
 const ORDERS_KEY = "procureflow_sales_orders";
 const INVOICES_KEY = "procureflow_sales_invoices";
@@ -1431,3 +1431,5 @@ function SalesManagement() {
 }
 
 export default SalesManagement;
+
+

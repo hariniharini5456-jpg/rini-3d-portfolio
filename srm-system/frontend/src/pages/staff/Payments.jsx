@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import "./Payments.css";
 
-const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_BASE = import.meta.env.VITE_API_URL || "https://srm-system-tldk.onrender.com";
 const API = `${API_BASE}/api/supplier-payments`;
 
 const today = new Date().toLocaleDateString("en-CA");
@@ -1418,3 +1418,5 @@ export default function Payments() {
     </div>
   );
 }
+
+

@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import "./supplier.css";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_URL = import.meta.env.VITE_API_URL || "https://srm-system-tldk.onrender.com";
 
 const categoryColors = [
   "#FFB94F",
@@ -691,3 +691,5 @@ function Suppliers() {
 }
 
 export default Suppliers;
+
+

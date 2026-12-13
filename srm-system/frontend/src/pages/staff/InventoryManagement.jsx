@@ -6,7 +6,7 @@ import "./InventoryManagement.css";
 // API CONFIGURATION
 // ============================================================
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_BASE_URL = import.meta.env.VITE_API_URL || "https://srm-system-tldk.onrender.com";
 
 const API = {
   dashboard: "/api/inventory/dashboard",
@@ -2267,3 +2267,5 @@ export default function InventoryManagement() {
     </div>
   );
 }
+
+

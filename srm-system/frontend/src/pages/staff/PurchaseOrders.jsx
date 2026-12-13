@@ -26,7 +26,7 @@ import {
 } from "lucide-react";
 import "./PurchaseOrders.css";
 
-const API = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(
+const API = (import.meta.env.VITE_API_URL || "https://srm-system-tldk.onrender.com").replace(
   /\/$/,
   "",
 );
@@ -1320,3 +1320,5 @@ function PurchaseOrders() {
 }
 
 export default PurchaseOrders;
+
+
