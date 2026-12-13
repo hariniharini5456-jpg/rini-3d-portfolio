@@ -28,7 +28,7 @@ import {
 } from "lucide-react";
 import "./PurchaseOverview.css";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_URL = import.meta.env.VITE_API_URL || "https://srm-system-tldk.onrender.com";
 
 const money = (value) =>
   `₹${Number(value || 0).toLocaleString("en-IN", {

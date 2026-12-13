@@ -27,7 +27,7 @@ import {
   Cell,
 } from "recharts";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_URL = import.meta.env.VITE_API_URL || "https://srm-system-tldk.onrender.com";
 
 const currency = (value) =>
   `₹${Number(value || 0).toLocaleString("en-IN", {

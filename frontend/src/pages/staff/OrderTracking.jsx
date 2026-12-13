@@ -20,7 +20,7 @@ import {
 
 import "./OrderTracking.css";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_URL = import.meta.env.VITE_API_URL || "https://srm-system-tldk.onrender.com";
 
 const statuses = [
   "Order Placed",
