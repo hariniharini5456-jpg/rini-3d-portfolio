@@ -7,26 +7,41 @@ const db = require("./config/db");
 const app = express();
 
 // ======================================================
-// MIDDLEWARE
+// CORS CONFIGURATION
 // ======================================================
+const allowedOrigins = [
+  "http://127.0.0.1:5176",
+  "http://localhost:5176",
+  "https://srmsyste.netlify.app",
+  "https://srm-system-three.vercel.app",
+];
 
 app.use(
   cors({
-    origin: [
-      "http://127.0.0.1:5176",
-      "http://localhost:5176",
-      "https://srmsyste.netlify.app",
-    ],
+    origin: (origin, callback) => {
+      if (
+        !origin ||
+        allowedOrigins.includes(origin) ||
+        /^https:\/\/srm-system-frontend.*\.vercel\.app$/i.test(origin)
+      ) {
+        callback(null, origin || true);
+      } else {
+        console.warn("Blocked CORS origin:", origin);
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
     credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    optionsSuccessStatus: 204,
   }),
 );
-app.use(express.json());
-app.use((req, res, next) => {
-  console.log("INCOMING REQUEST:", req.method, req.url);
-  next();
-});
 
-console.log("SERVER FILE STARTED");
+// ======================================================
+// MIDDLEWARE
+// ======================================================
+
+app.use(express.json());
 
 // ======================================================
 // IMPORT ROUTES
@@ -47,6 +62,7 @@ const supplierInvoiceRoutes = require("./routes/supplierInvoiceRoutes");
 const supplierPaymentRoutes = require("./routes/supplierPaymentRoutes");
 const staffOverviewRoutes = require("./routes/staffOverviewRoutes");
 const inventoryRoutes = require("./routes/inventoryRoutes");
+
 // ======================================================
 // ROUTE DEBUG
 // ======================================================
@@ -68,6 +84,7 @@ const routes = {
   supplierPaymentRoutes,
   transactionHistoryRoutes,
   staffOverviewRoutes,
+  inventoryRoutes,
 };
 
 for (const [name, route] of Object.entries(routes)) {
@@ -82,7 +99,7 @@ for (const [name, route] of Object.entries(routes)) {
 console.log("=================================\n");
 
 // ======================================================
-// REGISTER ALL ROUTES - ONLY ONCE
+// REGISTER ALL ROUTES
 // ======================================================
 
 const routeList = [
@@ -147,6 +164,6 @@ app.listen(PORT, () => {
   console.log("       SRM SYSTEM BACKEND       ");
   console.log("================================");
   console.log(`Server running on port ${PORT}`);
-  console.log(`Health: http://localhost:${PORT}/api/health`);
+  console.log(`Health: /api/health`);
   console.log("================================\n");
 });
