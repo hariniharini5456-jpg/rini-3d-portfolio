@@ -3454,3 +3454,90 @@ textarea::placeholder {
     padding-top: 12px;
   }
 }
+
+/* ===== MOBILE SIDEBAR FINAL FIX ===== */
+
+@media (max-width: 750px) {
+  .admin-sidebar {
+    box-sizing: border-box !important;
+    width: 270px !important;
+    min-width: 0 !important;
+    max-width: 85vw !important;
+    flex: 0 0 270px !important;
+    padding: 16px 12px !important;
+    overflow-x: hidden !important;
+  }
+
+  .admin-sidebar.mobile-open {
+    transform: translateX(0) !important;
+  }
+
+  .admin-sidebar .sidebar-link {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 46px;
+    padding: 10px 13px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .admin-sidebar .sidebar-link span {
+    display: inline-block !important;
+    font-size: 13px;
+    white-space: normal;
+  }
+
+  .admin-sidebar .sidebar-section-label {
+    display: block !important;
+  }
+
+  .admin-sidebar .collapse-btn {
+    display: none;
+  }
+
+  .admin-sidebar .sidebar-help {
+    margin-top: 25px;
+  }
+}
+
+/* ===== MOBILE NOTIFICATION POSITION ===== */
+
+.notification-wrapper {
+  position: relative;
+}
+
+.notification-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  left: auto;
+  width: 300px;
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
+  z-index: 1100;
+}
+
+@media (max-width: 750px) {
+  .notification-dropdown {
+    position: fixed;
+    top: 72px;
+    right: 12px;
+    left: auto;
+    width: 300px;
+    max-width: calc(100vw - 24px);
+    padding: 16px;
+    border-radius: 14px;
+    z-index: 1100;
+  }
+
+  .notification-dropdown p {
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+  }
+
+  .admin-topbar {
+    overflow: visible !important;
+  }
+}

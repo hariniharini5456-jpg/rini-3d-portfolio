@@ -19,7 +19,7 @@ import {
 import { useState } from "react";
 
 const menuItems = [
-  { name: "Overview", path: "/admin", icon: LayoutDashboard },
+  { name: "Dashboard", path: "/admin", icon: LayoutDashboard },
   { name: "Manage Suppliers", path: "/admin/suppliers", icon: Truck },
   { name: "Purchase Management", path: "/admin/purchases", icon: ShoppingCart },
   {
@@ -44,7 +44,7 @@ function AdminSidebar() {
         className="admin-mobile-toggle"
         onClick={() => setMobileOpen(!mobileOpen)}
         aria-label="Toggle admin navigation">
-        {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+        {mobileOpen ? <X size={22} /> : <Menu size={22} />}
       </button>
 
       {/* Mobile Overlay */}
@@ -52,22 +52,28 @@ function AdminSidebar() {
         <div className="admin-sidebar-overlay" onClick={closeMobileMenu} />
       )}
 
+      {/* Sidebar */}
       <aside
         className={`admin-sidebar ${collapsed ? "collapsed" : ""} ${
           mobileOpen ? "mobile-open" : ""
         }`}>
+        {/* Brand */}
         <div className="sidebar-brand">
           <div className="brand-icon">
-            <Package size={23} />
+            <Package size={22} />
           </div>
-          {!collapsed && (
+
+          {(!collapsed || mobileOpen) && (
             <span>
               Procure<span>Flow</span>
             </span>
           )}
         </div>
 
-        <div className="sidebar-section-label">{!collapsed && "WORKSPACE"}</div>
+        {/* Workspace */}
+        <div className="sidebar-section-label">
+          {(!collapsed || mobileOpen) && "WORKSPACE"}
+        </div>
 
         <nav className="sidebar-menu">
           {menuItems.map((item) => {
@@ -82,16 +88,18 @@ function AdminSidebar() {
                 className={({ isActive }) =>
                   `sidebar-link ${isActive ? "active" : ""}`
                 }
-                title={collapsed ? item.name : ""}>
+                title={collapsed && !mobileOpen ? item.name : ""}>
                 <Icon size={19} strokeWidth={1.9} />
-                {!collapsed && <span>{item.name}</span>}
+
+                {(!collapsed || mobileOpen) && <span>{item.name}</span>}
               </NavLink>
             );
           })}
         </nav>
 
+        {/* Preferences */}
         <div className="sidebar-section-label settings-label">
-          {!collapsed && "PREFERENCES"}
+          {(!collapsed || mobileOpen) && "PREFERENCES"}
         </div>
 
         <NavLink
@@ -100,15 +108,18 @@ function AdminSidebar() {
           className={({ isActive }) =>
             `sidebar-link ${isActive ? "active" : ""}`
           }
-          title={collapsed ? "Settings" : ""}>
-          <Settings size={19} />
-          {!collapsed && <span>Settings</span>}
+          title={collapsed && !mobileOpen ? "Settings" : ""}>
+          <Settings size={19} strokeWidth={1.9} />
+
+          {(!collapsed || mobileOpen) && <span>Settings</span>}
         </NavLink>
 
+        {/* Bottom Section */}
         <div className="sidebar-bottom">
           <div className="sidebar-help">
             <FileText size={19} />
-            {!collapsed && (
+
+            {(!collapsed || mobileOpen) && (
               <div>
                 <strong>Need Help?</strong>
                 <small>Contact support</small>
@@ -116,12 +127,20 @@ function AdminSidebar() {
             )}
           </div>
 
-          <button
-            className="collapse-btn"
-            onClick={() => setCollapsed(!collapsed)}>
-            {collapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
-            {!collapsed && "Collapse sidebar"}
-          </button>
+          {/* Hide collapse button on mobile drawer */}
+          {!mobileOpen && (
+            <button
+              className="collapse-btn"
+              onClick={() => setCollapsed(!collapsed)}>
+              {collapsed ? (
+                <ChevronRight size={18} />
+              ) : (
+                <ChevronLeft size={18} />
+              )}
+
+              {!collapsed && "Collapse sidebar"}
+            </button>
+          )}
 
           <button
             className="sidebar-logout"
@@ -130,7 +149,8 @@ function AdminSidebar() {
               window.location.href = "/";
             }}>
             <LogOut size={18} />
-            {!collapsed && "Sign Out"}
+
+            {(!collapsed || mobileOpen) && <span>Sign Out</span>}
           </button>
         </div>
       </aside>
