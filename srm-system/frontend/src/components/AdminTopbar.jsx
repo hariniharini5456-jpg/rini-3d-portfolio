@@ -1,12 +1,4 @@
-import {
-  Search,
-  Bell,
-  ChevronDown,
-  Menu,
-  User,
-  LogOut,
-  Settings,
-} from "lucide-react";
+import { Search, Bell, ChevronDown, LogOut, Settings } from "lucide-react";
 import { useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -17,7 +9,6 @@ function AdminTopbar() {
 
   const navigate = useNavigate();
 
-  // Get logged-in admin details
   const user = useMemo(() => {
     try {
       const savedUser =
@@ -38,7 +29,6 @@ function AdminTopbar() {
     "Administrator";
 
   const adminEmail = user.email || "Email not available";
-
   const adminRole = user.role || "Admin";
 
   const initials = adminName
@@ -49,7 +39,6 @@ function AdminTopbar() {
     .join("")
     .toUpperCase();
 
-  // Admin navigation pages
   const adminPages = [
     { name: "Overview", path: "/admin" },
     { name: "Suppliers", path: "/admin/suppliers" },
@@ -87,28 +76,21 @@ function AdminTopbar() {
 
   return (
     <header className="admin-topbar">
-      {/* LEFT SECTION */}
       <div className="topbar-left">
-        <button className="mobile-menu" type="button" aria-label="Open menu">
-          <Menu size={21} />
-        </button>
-
-        <div>
+        <div className="topbar-heading">
           <h2>Admin Workspace</h2>
           <p>Manage your procurement operations</p>
         </div>
       </div>
 
-      {/* RIGHT SECTION */}
       <div className="topbar-right">
-        {/* SEARCH */}
         <div className="topbar-search-wrapper">
           <form className="topbar-search" onSubmit={handleSearch}>
             <Search size={17} />
 
             <input
               type="text"
-              placeholder="Search anything..."
+              placeholder="Search modules..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -138,7 +120,6 @@ function AdminTopbar() {
           )}
         </div>
 
-        {/* NOTIFICATIONS */}
         <div className="notification-wrapper">
           <button
             className="notification-btn"
@@ -148,7 +129,7 @@ function AdminTopbar() {
               setShowProfile(false);
             }}
             aria-label="Notifications">
-            <Bell size={20} />
+            <Bell size={19} />
             <span className="notification-dot"></span>
           </button>
 
@@ -162,7 +143,6 @@ function AdminTopbar() {
           )}
         </div>
 
-        {/* ADMIN PROFILE */}
         <div className="admin-profile-wrapper">
           <button
             className="admin-profile"
@@ -178,7 +158,7 @@ function AdminTopbar() {
               <small>{adminRole}</small>
             </div>
 
-            <ChevronDown size={16} />
+            <ChevronDown size={15} />
           </button>
 
           {showProfile && (
@@ -220,5 +200,3 @@ function AdminTopbar() {
 }
 
 export default AdminTopbar;
-
-

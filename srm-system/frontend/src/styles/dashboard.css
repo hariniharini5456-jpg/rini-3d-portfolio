@@ -3174,3 +3174,283 @@ textarea::placeholder {
     overflow-x: hidden;
   }
 }
+
+/* ===== COMPACT ADMIN SIDEBAR ===== */
+
+.admin-sidebar {
+  width: 235px;
+  min-width: 235px;
+  padding: 18px 14px;
+  transition:
+    width 0.25s ease,
+    transform 0.25s ease;
+}
+
+.admin-sidebar .sidebar-brand {
+  gap: 10px;
+  margin-bottom: 22px;
+  font-size: 18px;
+}
+
+.admin-sidebar .sidebar-section-label {
+  font-size: 10px;
+  letter-spacing: 1.3px;
+  margin: 14px 10px 8px;
+}
+
+.admin-sidebar .sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.admin-sidebar .sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 43px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.admin-sidebar .sidebar-link svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.admin-sidebar .sidebar-help {
+  padding: 12px;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.admin-sidebar .collapse-btn,
+.admin-sidebar .sidebar-logout {
+  font-size: 12px;
+  padding: 10px 12px;
+}
+
+/* ===== MOBILE SIDEBAR ===== */
+
+@media (max-width: 750px) {
+  .admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1001;
+    width: 255px !important;
+    min-width: 255px;
+    max-width: 80vw;
+    height: 100dvh;
+    overflow-y: auto;
+    padding: 18px 12px;
+    transform: translateX(-100%);
+    background: #141429;
+  }
+
+  .admin-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  /* Always display module names on mobile */
+  .admin-sidebar.mobile-open .sidebar-link span {
+    display: inline !important;
+  }
+
+  .admin-sidebar.mobile-open .sidebar-section-label {
+    display: block;
+  }
+
+  .admin-sidebar.mobile-open .sidebar-link {
+    min-height: 44px;
+    font-size: 13px;
+    gap: 12px;
+  }
+
+  .admin-sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 1000;
+  }
+
+  .admin-mobile-toggle {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 10px;
+    background: #6855db;
+    color: white;
+    z-index: 1002;
+    cursor: pointer;
+  }
+
+  .admin-main {
+    width: 100%;
+    min-width: 0;
+    margin-left: 0 !important;
+  }
+
+  .admin-content {
+    width: 100%;
+    padding: 12px;
+  }
+}
+
+/* ===== SMALLER DESKTOP SIDEBAR ===== */
+
+@media (min-width: 751px) {
+  .admin-sidebar {
+    width: 235px;
+    min-width: 235px;
+  }
+
+  .admin-sidebar.collapsed {
+    width: 72px;
+    min-width: 72px;
+  }
+}
+
+/* ===== COMPACT ADMIN TOPBAR ===== */
+
+.admin-topbar {
+  min-height: 66px;
+  height: 66px;
+  padding: 10px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  position: relative;
+  z-index: 50;
+}
+
+.topbar-heading h2 {
+  font-size: 19px;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.topbar-heading p {
+  font-size: 12px;
+  margin: 3px 0 0;
+  opacity: 0.65;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.topbar-search {
+  height: 38px;
+  padding: 0 12px;
+  gap: 8px;
+}
+
+.topbar-search input {
+  font-size: 12px;
+  min-width: 100px;
+}
+
+.notification-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+}
+
+.admin-profile {
+  gap: 9px;
+  padding: 5px 9px;
+}
+
+.profile-avatar {
+  width: 38px;
+  height: 38px;
+  font-size: 13px;
+}
+
+.profile-info strong {
+  font-size: 12px;
+}
+
+.profile-info small {
+  font-size: 11px;
+}
+
+/* ===== MOBILE TOPBAR ===== */
+
+@media (max-width: 750px) {
+  .admin-topbar {
+    height: 60px;
+    min-height: 60px;
+    padding: 8px 12px 8px 62px;
+    gap: 8px;
+    overflow: visible;
+  }
+
+  /* Hide oversized workspace text */
+  .topbar-heading h2,
+  .topbar-heading p {
+    display: none;
+  }
+
+  .topbar-left {
+    display: none;
+  }
+
+  .topbar-right {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  /* Hide desktop search on mobile */
+  .topbar-search-wrapper {
+    display: none;
+  }
+
+  .notification-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .admin-profile {
+    padding: 3px 5px;
+    gap: 5px;
+  }
+
+  .profile-avatar {
+    width: 34px;
+    height: 34px;
+    font-size: 12px;
+  }
+
+  /* Hide admin name and role on mobile */
+  .profile-info {
+    display: none;
+  }
+
+  .admin-profile > svg {
+    display: none;
+  }
+
+  .admin-topbar h2 {
+    font-size: 16px;
+  }
+
+  .admin-content {
+    padding-top: 12px;
+  }
+}
