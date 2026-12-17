@@ -1176,15 +1176,16 @@ export default function App() {
               </div>
               <figure className="certbox">
                 <Pic
-                  className="cert"
-                  src="images/internship.jpg"
-                  alt="Internship certificate from Adhoc Softwares"
+                  className="project-image"
+                  src="images/harini-ai.png"
+                  alt="Harini Enterprises ERP dashboard"
                   fallback={
                     <div className="empty">
-                      Add internship.jpg to your public folder
+                      Add harini-ai.png to your public/images folder
                     </div>
                   }
                 />
+
                 <figcaption>
                   Internship certificate, Adhoc Softwares Pvt. Ltd.
                 </figcaption>
